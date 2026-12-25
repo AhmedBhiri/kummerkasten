@@ -75,6 +75,9 @@ def find_problem(question: str, draft: Draft, passages: list[Passage]) -> str:
         return ""
     if not draft.answer.strip():
         return "the answer is empty"
+    # Small models sometimes close the JSON string at a German quotation mark, in the middle of a sentence.
+    if draft.answer.strip()[-1].isalnum():
+        return "the answer breaks off in the middle of a sentence"
     used = [passages[n - 1] for n in draft.sources if 1 <= n <= len(passages)]
     if not used or len(used) != len(draft.sources):
         return f"sources must be numbers from 1 to {len(passages)}"

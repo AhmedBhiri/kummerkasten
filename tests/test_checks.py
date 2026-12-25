@@ -33,6 +33,10 @@ def test_empty_answer_is_caught():
     assert problem("  ", [1])
 
 
+def test_answer_that_breaks_off_is_caught():
+    assert "breaks off" in problem("Open the window „Free/Busy", [1])
+
+
 def test_not_knowing_is_never_a_problem():
     assert find_problem("?", Draft(answered=False, answer="", sources=[]), [PASSAGE]) == ""
 
