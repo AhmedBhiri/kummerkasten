@@ -7,8 +7,8 @@ const de = {
   privacy: "Bitte keine Passwörter eingeben.",
   send: "Einwerfen",
   examples: [
-    "Mein Handy mit der Authenticator-App ist weg. Wie komme ich in mein Konto?",
-    "Wie bekomme ich meinen Kalender aufs iPhone?",
+    "Meine Mail soll erst morgen früh rausgehen. Wie plane ich das?",
+    "Wie schalte ich in einem Talk-Anruf die Hintergrundgeräusche weg?",
     "Wie setze ich das WLAN-Passwort im Büro zurück?",
   ],
   waiting: "Sucht im Handbuch und schreibt eine Antwort",
@@ -37,8 +37,8 @@ const en: typeof de = {
   privacy: "Please don't enter any passwords.",
   send: "Drop it in",
   examples: [
-    "I lost the phone with my authenticator app. How do I get into my account?",
-    "How do I get my calendar onto my iPhone?",
+    "How do I get a list of everyone who attended the call?",
+    "Which app do I need on Android for calendars and contacts?",
     "How do I reset the office Wi-Fi password?",
   ],
   waiting: "Searching the manual and writing an answer",
