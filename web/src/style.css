@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Overpass Variable", system-ui, sans-serif;
+  --color-post: #ffcc1a;
+  --color-post-dark: #e0ad00;
+  --color-ink: #17191c;
+  --color-soft: #565c63;
+  --color-wall: #dfe3e6;
+  --color-paper: #ffffff;
+  --color-line: #c9cfd4;
+  --color-link: #0b4f8a;
+}
+
+body {
+  @apply bg-wall text-ink font-sans antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+/* A new slip of paper slides out from under the letterbox. */
+@keyframes slip {
+  from {
+    transform: translateY(-1.5rem);
+    opacity: 0;
+  }
+}
+
+.slip {
+  animation: slip 0.35s ease-out;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.dots span {
+  animation: blink 1.2s infinite;
+}
+.dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slip,
+  .dots span {
+    animation: none;
+  }
+}

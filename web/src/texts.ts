@@ -1,0 +1,63 @@
+import type { Lang } from "./api";
+
+const de = {
+  tagline: "IT-Hilfe für Nextcloud. Jede Antwort zeigt, wo sie im Handbuch steht.",
+  label: "Was klappt nicht?",
+  placeholder: "Zum Beispiel: Ich habe einen Ordner gelöscht. Wie bekomme ich ihn zurück?",
+  privacy: "Bitte keine Passwörter eingeben.",
+  send: "Einwerfen",
+  examples: [
+    "Mein Handy mit der Authenticator-App ist weg. Wie komme ich in mein Konto?",
+    "Wie bekomme ich meinen Kalender aufs iPhone?",
+    "Wie setze ich das WLAN-Passwort im Büro zurück?",
+  ],
+  waiting: "Sucht im Handbuch und schreibt eine Antwort",
+  waitingHint: "Ohne Grafikkarte dauert das bis zu einer Minute.",
+  sources: "Steht im Handbuch unter",
+  unknown: "Das steht nicht im Handbuch.",
+  unknownHint: "Ich rate lieber nicht. Diese Seiten kommen dem Thema am nächsten:",
+  failed: "Das Sprachmodell antwortet gerade nicht.",
+  retry: "Nochmal versuchen",
+  ticket: "Ticket entwerfen",
+  ticketBusy: "Schreibt den Entwurf",
+  subject: "Betreff",
+  description: "Beschreibung",
+  missing: "Der Support fragt sonst danach",
+  copy: "Text kopieren",
+  copied: "Kopiert",
+  notSent: "Der Entwurf wird nirgendwohin geschickt.",
+  footer: "Antworten kommen von einem kleinen Sprachmodell und können falsch sein. Im Zweifel gilt das Handbuch.",
+  license: "Texte: Nextcloud-Benutzerhandbuch, CC BY 3.0",
+};
+
+const en: typeof de = {
+  tagline: "IT help for Nextcloud. Every answer shows where the manual says so.",
+  label: "What isn't working?",
+  placeholder: "For example: I deleted a folder. How do I get it back?",
+  privacy: "Please don't enter any passwords.",
+  send: "Drop it in",
+  examples: [
+    "I lost the phone with my authenticator app. How do I get into my account?",
+    "How do I get my calendar onto my iPhone?",
+    "How do I reset the office Wi-Fi password?",
+  ],
+  waiting: "Searching the manual and writing an answer",
+  waitingHint: "Without a graphics card this takes up to a minute.",
+  sources: "The manual says so under",
+  unknown: "The manual doesn't cover this.",
+  unknownHint: "I'd rather not guess. These pages come closest:",
+  failed: "The language model isn't responding right now.",
+  retry: "Try again",
+  ticket: "Draft a ticket",
+  ticketBusy: "Writing the draft",
+  subject: "Subject",
+  description: "Description",
+  missing: "Support will ask for this",
+  copy: "Copy text",
+  copied: "Copied",
+  notSent: "The draft isn't sent anywhere.",
+  footer: "Answers come from a small language model and can be wrong. If in doubt, the manual is right.",
+  license: "Texts: Nextcloud user manual, CC BY 3.0",
+};
+
+export const texts: Record<Lang, typeof de> = { de, en };
