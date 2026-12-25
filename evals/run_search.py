@@ -16,7 +16,7 @@ from kummerkasten.search import Mode, search
 
 QUESTIONS = Path(__file__).parent / "questions.jsonl"
 # A little under the measured results, so that a real drop fails and a rounding difference does not.
-FLOOR = {"hit@1": 0.0, "hit@5": 0.0}
+FLOOR = {"hit@1": 0.65, "hit@5": 0.82}
 
 
 def load(split: str = "all") -> list[dict]:
@@ -53,9 +53,8 @@ def main() -> None:
 
     questions = [q for q in load(args.split) if q["sections"]]
     with open_pool() as pool:
-        print(
-            f"{len(questions)} questions\n\n| Search | Lang | Hit@1 | Hit@3 | Hit@5 | MRR |\n|---|---|---|---|---|---|"
-        )
+        print(f"{len(questions)} questions\n\n| Search | Lang | Hit@1 | Hit@3 | Hit@5 | MRR |")
+        print("|---|---|---|---|---|---|")
         for mode in ["rerank"] if args.check else get_args(Mode):
             ranks = find_ranks(pool, questions, mode)
             for lang in ("de", "en", "all"):
