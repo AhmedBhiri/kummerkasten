@@ -1,0 +1,12 @@
+beautifulsoup4
+rst2pdf
+sphinx==8.2.3
+sphinx-copybutton
+sphinx-notfound-page
+sphinx-reredirects
+sphinx-rtd-dark-mode
+sphinx-rtd-theme
+sphinx-toolbox
+sphinxcontrib-jquery
+sphinxcontrib-mermaid
+sphinxcontrib-phpdomain
