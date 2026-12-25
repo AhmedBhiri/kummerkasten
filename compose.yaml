@@ -8,6 +8,8 @@ services:
       LLM_MODEL: ${LLM_MODEL:-qwen3.5-4b}
       LLM_KEY: ${LLM_KEY:-}
     volumes: ["search-models:/models"]
+    # Lets LLM_URL point to a model server on the machine itself.
+    extra_hosts: ["host.docker.internal:host-gateway"]
     depends_on:
       db: { condition: service_healthy }
     restart: unless-stopped
