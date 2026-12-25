@@ -20,6 +20,8 @@ class Settings(BaseSettings):
     llm_timeout: float = 180
 
     passages: int = 5
+    # Host names under which other programs may reach /mcp. Add your own when it runs on a server.
+    mcp_hosts: list[str] = ["localhost:*", "127.0.0.1:*"]
 
 
 settings = Settings()
