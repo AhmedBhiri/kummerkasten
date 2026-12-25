@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, StringConstraints
 from starlette.concurrency import run_in_threadpool
 
-from . import mcp_server
+from . import embed, mcp_server, rerank
 from .assistant import Answer, Assistant
 from .config import ROOT
 from .db import open_pool
@@ -60,6 +60,9 @@ def create_app() -> FastAPI:
         pool = await run_in_threadpool(open_pool)
         loaded = await run_in_threadpool(ingest, pool)
         log.info("passages loaded: %s", loaded or "already there")
+        # Otherwise the first question would wait for the download of these models.
+        await run_in_threadpool(embed.load)
+        await run_in_threadpool(rerank.load)
         model = LanguageModel()
         app.state.pool, app.state.model, app.state.assistant = pool, model, Assistant(pool, model)
         async with mcp.session_manager.run():

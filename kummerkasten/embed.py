@@ -13,7 +13,7 @@ DIMENSIONS = 384
 
 
 @cache
-def _load() -> tuple[Tokenizer, ort.InferenceSession]:
+def load() -> tuple[Tokenizer, ort.InferenceSession]:
     tokenizer = Tokenizer.from_file(hf_hub_download(MODEL, "onnx/tokenizer.json", revision=REVISION))
     tokenizer.enable_truncation(512)
     tokenizer.enable_padding(pad_id=1, pad_token="<pad>")
@@ -24,7 +24,7 @@ def _load() -> tuple[Tokenizer, ort.InferenceSession]:
 
 
 def _embed(texts: list[str]) -> np.ndarray:
-    tokenizer, session = _load()
+    tokenizer, session = load()
     encoded = tokenizer.encode_batch(texts)
     mask = np.array([e.attention_mask for e in encoded], dtype=np.int64)
     inputs = {"input_ids": np.array([e.ids for e in encoded], dtype=np.int64), "attention_mask": mask}

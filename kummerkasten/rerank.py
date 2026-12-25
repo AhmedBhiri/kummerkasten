@@ -12,7 +12,7 @@ REVISION = "1427fd652930e4ba29e8149678df786c240d8825"
 
 
 @cache
-def _load() -> tuple[Tokenizer, ort.InferenceSession]:
+def load() -> tuple[Tokenizer, ort.InferenceSession]:
     tokenizer = Tokenizer.from_file(hf_hub_download(MODEL, "tokenizer.json", revision=REVISION))
     tokenizer.enable_truncation(512)
     tokenizer.enable_padding(pad_id=1, pad_token="<pad>")
@@ -26,7 +26,7 @@ def rerank(question: str, documents: dict[str, str]) -> list[str]:
     """Keys of the documents, best match first."""
     if not documents:
         return []
-    tokenizer, session = _load()
+    tokenizer, session = load()
     encoded = tokenizer.encode_batch([(question, text) for text in documents.values()])
     inputs = {
         "input_ids": np.array([e.ids for e in encoded], dtype=np.int64),
