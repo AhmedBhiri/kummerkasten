@@ -25,10 +25,11 @@ services:
       retries: 20
     restart: unless-stopped
 
-  # Downloads the language model (about 3 GB) on the first start.
+  # Downloads the language model (about 3 GB) on the first start. The prompt cache is off, because it
+  # grows by up to 8 GB and every question comes with different passages anyway.
   llm:
     image: ghcr.io/ggml-org/llama.cpp:server-b13709
-    command: ["-hf", "unsloth/Qwen3.5-4B-GGUF:Q4_K_M", "--no-mmproj", "-c", "8192", "-np", "1", "--host", "0.0.0.0", "--port", "8080"]
+    command: ["-hf", "unsloth/Qwen3.5-4B-GGUF:Q4_K_M", "--no-mmproj", "-c", "8192", "-np", "1", "--cache-ram", "0", "--host", "0.0.0.0", "--port", "8080"]
     volumes: ["llm-models:/root/.cache"]
     restart: unless-stopped
 
