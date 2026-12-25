@@ -73,7 +73,6 @@ def passages(html: str, page: str, lang: str):
     for link in main.select("a.headerlink"):
         link.decompose()
     title = clean(main.find("h1").get_text(" "))
-    path = f"de/{page}" if lang == "de" else page
     for section in main.find_all("section"):
         heading = section.find(["h1", "h2", "h3", "h4", "h5"], recursive=False)
         if heading is None:
@@ -92,7 +91,7 @@ def passages(html: str, page: str, lang: str):
                 "title": title,
                 "heading": clean(heading.get_text(" ")),
                 "text": text,
-                "url": f"{BASE}/{path}.html#{anchor}",
+                "url": f"{BASE}/{lang}/{page}.html#{anchor}",
             }
 
 
