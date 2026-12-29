@@ -37,6 +37,17 @@ RETRY = """
 Your last answer had this problem: {problem}
 Answer again using only the passages, or set "answered" to false."""
 
+LIST_ITEM = re.compile(r"(?:\d+[.)]|[-*•])(?:\s+(.*))?")
+# Quotation marks, brackets and bold text that are opened and closed again.
+CLOSED = re.compile(r"„[^“”\"]*[“”\"]|“[^”]*”|\"[^\"]*\"|\([^)]*\)|\*\*.+?\*\*")
+# An opened one that is left over, or a last word that needs another one after it. "an" is not in the list,
+# because "Melden Sie sich an" is finished.
+UNFINISHED = re.compile(
+    r"[„“\"(]|\*\*|\b(?:a|the|your|and|or|of|with|from|der|die|das|den|dem|des|eine?|eine[nmr]"
+    r"|ihre?|ihre[nmr]|und|oder|im|zum|zur|vom|für)$",
+    re.IGNORECASE,
+)
+
 
 class Draft(BaseModel):
     """What the language model has to return. "answered" comes first, so it decides before it writes."""
@@ -69,6 +80,20 @@ def numbers_in(text: str) -> set[str]:
     return set(re.findall(r"\d+", without_markers))
 
 
+def breaks_off(answer: str) -> bool:
+    """Whether the answer stops too early. A list needs no full stop if its last item looks finished."""
+    lines = [line.strip() for line in answer.splitlines() if line.strip()]
+    *others, last = [LIST_ITEM.fullmatch(line) for line in lines]
+    if last and not last[1]:
+        return True
+    if not lines[-1][-1].isalnum():
+        return False
+    items = [item[1] or "" for item in others if item]
+    if not last or not items or any(item.endswith((".", "!", "?")) for item in items):
+        return True
+    return bool(UNFINISHED.search(CLOSED.sub("", last[1])))
+
+
 def find_problem(question: str, draft: Draft, passages: list[Passage]) -> str:
     """Checks that need no language model. Returns an empty string when the answer is fine."""
     if not draft.answered:
@@ -76,7 +101,7 @@ def find_problem(question: str, draft: Draft, passages: list[Passage]) -> str:
     if not draft.answer.strip():
         return "the answer is empty"
     # Small models sometimes close the JSON string at a German quotation mark, in the middle of a sentence.
-    if draft.answer.strip()[-1].isalnum():
+    if breaks_off(draft.answer):
         return "the answer breaks off in the middle of a sentence"
     used = [passages[n - 1] for n in draft.sources if 1 <= n <= len(passages)]
     if not used or len(used) != len(draft.sources):
